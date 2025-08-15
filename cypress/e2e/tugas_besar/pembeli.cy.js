@@ -1,0 +1,32 @@
+it('should login and access kategori page', () => {
+    cy.visit('http://localhost/tugas_besar/public/pembeli')
+
+    cy.wait(1000)
+    cy.get('#email').type('satpol@gmail.com', {delay: 50}) 
+    cy.get('#password').type('password')
+    cy.get('button[type="submit"]').click()
+
+    // masuk tambah pembeli
+    cy.get('#masterDropdown').click()
+    cy.contains('Tambah pembeli').click()
+    cy.get('.justify-content-between > .btn').click()
+    cy.get(':nth-child(2) > .form-control').type('pratama')
+    cy.get('.form-select').select('L')
+    cy.get(':nth-child(4) > .form-control').type('Sukosewu')
+    cy.get(':nth-child(5) > .form-control').type('085')
+    cy.get('.btn-primary').click()
+    cy.get(':nth-child(3) > .text-center > .btn-warning').click()
+    cy.get('#nama').clear().type('pratama dimas')
+    cy.get('#jenis_kelamin').select('P')
+    cy.get('#alamat').clear().type(' Bojonegoro')
+    cy.get('#no_hp').clear().type('75729')
+    cy.get('.btn-success').click()
+    cy.get(':nth-child(4) > .text-center > .ms-2 > .btn').click()
+    cy.get('.form-control').type('Dimas')
+    cy.get('form.mb-3 > .btn').click()
+    cy.get('.form-control').clear().type('balen')
+    cy.get('form.mb-3 > .btn').click()
+    cy.get('.form-control').clear().type('75729')
+    cy.get('form.mb-3 > .btn').click()
+
+})

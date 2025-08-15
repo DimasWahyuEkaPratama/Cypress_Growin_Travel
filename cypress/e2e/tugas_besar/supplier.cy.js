@@ -1,0 +1,27 @@
+it('should login and access kategori page', () => {
+    cy.visit('http://localhost/tugas_besar/public/supplier')
+
+    cy.wait(1000)
+    cy.get('#email').type('satpol@gmail.com', {delay: 50}) 
+    cy.get('#password').type('password')
+    cy.get('button[type="submit"]').click()
+
+     // masuk menu supplier
+     cy.get('#masterDropdown').click()
+     cy.contains('Tambah Supplier').click()
+     cy.get('.justify-content-between > .btn').click()
+     cy.get('#nama').type('Dimas')
+     cy.get('#alamat').type('Bojonegoro')
+     cy.get('#kode_pos').type('62185')
+     cy.get('.btn-primary').click()
+     cy.get(':nth-child(3) > .text-center > .btn-warning').click()
+     cy.get('#nama').clear().type(' wahyu')
+     cy.get('.btn-success').click()
+     cy.get(':nth-child(4) > .text-center > .ms-2 > .btn').click()
+     cy.get('.form-control').type('elda s')
+     cy.get('form.mb-3 > .btn').click()
+     cy.get('.form-control').clear().type('Bojonegoro')
+     cy.get('form.mb-3 > .btn').click()
+     cy.get('.form-control').clear().type('6318')
+     cy.get('form.mb-3 > .btn').click()
+})
